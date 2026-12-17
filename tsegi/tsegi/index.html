@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Etsegenet | Personal Portfolio</title>
+
+    <style>
+        :root {
+            --blue: #795548;
+            --dark: #3e2723;
+            --light: #f7f0e5;
+            --card: #fffaf2;
+            --text: #3e2723;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--dark);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #d7b49e;
+        }
+
+        button, .btn {
+            cursor: pointer;
+        }
+
+        #themeBtn, #menuBtn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+
+        #menuBtn {
+            display: none;
+        }
+
+        /* HOME SECTION */
+        #home {
+            background: linear-gradient(
+                135deg,
+                var(--light),
+                #e8d5c4
+            );
+            color: black;
+            padding: 90px 0;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.3;
+            margin: 12px 0;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero p {
+            margin: 15px 0;
+        }
+
+        .student-details {
+            margin: 15px 0;
+            padding: 12px 18px;
+            background: var(--card);
+            border-left: 4px solid var(--blue);
+            border-radius: 7px;
+            max-width: 350px;
+        }
+
+        .student-details p {
+            margin: 4px 0;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            max-width: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--blue);
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 5px 8px 5px 0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 65px 0;
+            scroll-margin-top: 75px;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        h2 span {
+            color: var(--blue);
+        }
+
+        .about-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* SKILLS AND CARDS */
+        .skills-box,
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #00000010;
+        }
+
+        .skill {
+            margin: 18px 0;
+        }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .bar {
+            background: #e0e7f0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: var(--blue);
+        }
+
+        /* PROJECTS */
+        #projects {
+            background: #eee2d1;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card h3 {
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+        }
+
+        .project-link,
+        .contact-link {
+            color: #086ac4;
+            font-weight: bold;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5e2;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+        }
+
+        .contact-form button {
+            background: var(--blue);
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            --light: #07111f;
+            --card: #142238;
+            --text: #f2f6fc;
+        }
+
+        body.dark #home {
+            background: #0e1c30;
+            color: white;
+        }
+
+        body.dark #projects {
+            background: #0e1c30;
+        }
+
+        body.dark .student-details {
+            color: var(--text);
+        }
+
+        body.dark .project-link,
+        body.dark .contact-link {
+            color: #65b7ff;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 750px) {
+
+            nav {
+                flex-wrap: wrap;
+                padding: 12px 0;
+            }
+
+            #menuBtn {
+                display: inline-block;
+            }
+
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .student-details {
+                margin: 15px auto;
+                text-align: left;
+            }
+
+            .about-grid,
+            .contact-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <nav class="container">
+
+            <a href="#home" class="logo">
+                My Portfolio
+            </a>
+
+            <button id="menuBtn" aria-label="Open navigation">
+                ☰
+            </button>
+
+            <ul id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button id="themeBtn" aria-label="Change theme">
+                🌙
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section id="home">
+
+            <div class="container hero">
+
+                <div class="hero-text">
+
+                    <p>Hello, I'm</p>
+
+                    <h1>Etsegenet Tesfaye Melaku</h1>
+
+                    <h3>Information Systems Student</h3>
+
+                    <!-- STUDENT INFORMATION -->
+                    <div class="student-details">
+
+                        <p>
+                            <strong>Name:</strong>
+                            Etsegenet Tesfaye Melaku
+                        </p>
+
+                        <p>
+                            <strong>Section:</strong> A
+                        </p>
+
+                        <p>
+                            <strong>ID Number:</strong> 1273/17
+                        </p>
+
+                    </div>
+
+                    <p>
+                        I am learning web development and building
+                        modern, responsive and beautiful websites.
+                        Welcome to my personal portfolio!
+                    </p>
+
+                    <a href="#projects" class="btn">
+                        View My Projects
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                </div>
+
+                <img
+                    src="photo_2026-12-13_04-14-11.jpg"
+                    alt="My photo"
+                    class="profile-photo"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+
+            <div class="container about-grid">
+
+                <div>
+
+                    <h2>About <span>Me</span></h2>
+
+                    <p>
+                        Hello! My name is Etsegenet Tesfaye Melaku.
+                        I am an Information Systems student interested
+                        in technology, creativity and web development.
+                        I am learning HTML, CSS and JavaScript to
+                        improve my programming skills.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Information Systems
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong> Ethiopia
+                    </p>
+
+                    <p>
+                        <strong>Goal:</strong>
+                        Become a skilled web developer
+                    </p>
+
+                </div>
+
+
+                <!-- SKILLS SECTION -->
+                <div id="skills" class="skills-box">
+
+                    <h2>My <span>Skills</span></h2>
+
+                    <div class="skill">
+
+                        <div class="skill-top">
+                            <span>HTML</span>
+                            <span>Learning</span>
+                        </div>
+
+                        <div class="bar">
+                            <div class="fill" style="width: 70%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="skill">
+
+                        <div class="skill-top">
+                            <span>CSS</span>
+                            <span>Learning</span>
+                        </div>
+
+                        <div class="bar">
+                            <div class="fill" style="width: 50%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="skill">
+
+                        <div class="skill-top">
+                            <span>JavaScript</span>
+                            <span>Learning</span>
+                        </div>
+
+                        <div class="bar">
+                            <div class="fill" style="width: 25%"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+
+            <div class="container">
+
+                <h2>My <span>Projects</span></h2>
+
+                <div class="projects-grid">
+
+                    <article class="card">
+
+                        <h3>Personal Portfolio</h3>
+
+                        <p>
+                            A website introducing me, my skills,
+                            projects and contact information.
+                        </p>
+
+                        <p>
+                            <strong>Tools:</strong>
+                            HTML, CSS, JavaScript
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <h3>Learning Website</h3>
+
+                        <p>
+                            A practice project for sharing learning
+                            materials and educational resources.
+                        </p>
+
+                        <p>
+                            <strong>Tools:</strong>
+                            HTML and CSS
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+
+            <div class="container">
+
+                <h2>Contact <span>Me</span></h2>
+
+                <div class="contact-grid">
+
+                    <div>
+
+                        <p>
+                            Thank you for visiting my portfolio.
+                            Feel free to contact me.
+                        </p>
+
+                        <br>
+
+                        <p>
+                            <strong>Email:</strong>
+
+                            <a class="contact-link"
+                               href="mailto:tsegiyeri@gmail.com">
+                                tsegiyeri@gmail.com
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Telegram:</strong>
+
+                            <a class="contact-link"
+                               href="https://t.me/tsegi_2127"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                @tsegi_2127
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Department:</strong>
+                            Information Systems
+                        </p>
+
+                    </div>
+
+
+                    <!-- CONTACT FORM -->
+                    <form id="contactForm" class="contact-form">
+
+                        <input
+                            type="text"
+                            id="visitorName"
+                            placeholder="Your Name"
+                            required
+                        >
+
+                        <input
+                            type="email"
+                            id="visitorEmail"
+                            placeholder="Your Email"
+                            required
+                        >
+
+                        <textarea
+                            id="visitorMessage"
+                            placeholder="Your Message"
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            Send Message
+                        </button>
+
+                        <p id="formStatus" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 Etsegenet Tesfaye Melaku
+        </p>
+
+        <p>
+            Keep Learning. Keep Building. 🚀
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // GET HTML ELEMENTS
+        const themeBtn = document.getElementById("themeBtn");
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+
+        // DARK MODE
+        themeBtn.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark");
+
+            themeBtn.textContent =
+                document.body.classList.contains("dark")
+                ? "☀️"
+                : "🌙";
+
+        });
+
+
+        // MOBILE MENU
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("open");
+
+        });
+
+
+        // CLOSE MOBILE MENU AFTER CLICKING A LINK
+        navLinks.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("open");
+
+            });
+
+        });
+
+
+        // CONTACT FORM
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("visitorName").value;
+
+                const email =
+                    document.getElementById("visitorEmail").value;
+
+                const message =
+                    document.getElementById("visitorMessage").value;
+
+
+                const subject = encodeURIComponent(
+                    "Portfolio Contact Message"
+                );
+
+                const body = encodeURIComponent(
+                    "Name: " + name +
+                    "\nEmail: " + email +
+                    "\nMessage: " + message
+                );
+
+
+                document.getElementById("formStatus").textContent =
+                    "Opening your email application...";
+
+
+                window.location.href =
+                    "mailto:tsegiyeri@gmail.com?subject=" + subject +
+                    "&body=" + body;
+
+            });
+
+    </script>
+
+</body>
+</html>
